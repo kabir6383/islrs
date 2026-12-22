@@ -1,0 +1,83 @@
+{
+  "manifest_version": 3,
+  "name": "ISLRS",
+  "version": "1.0.0",
+  "description": "Real-time Voice-to-Sign and Sign-to-Voice translator for video conferencing apps (Google Meet, Zoom, MS Teams).",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+  },
+  "permissions": [
+    "activeTab",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://meet.google.com/*",
+    "https://*.zoom.us/*",
+    "https://teams.microsoft.com/*",
+    "https://teams.live.com/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/logo.png",
+      "48": "assets/logo.png",
+      "128": "assets/logo.png"
+    }
+  },
+  "icons": {
+    "16": "assets/logo.png",
+    "48": "assets/logo.png",
+    "128": "assets/logo.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://meet.google.com/*",
+        "https://*.zoom.us/*",
+        "https://teams.microsoft.com/*",
+        "https://teams.live.com/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "pip.html",
+        "pip.js",
+        "fetch_patch.js",
+        "detection.js",
+        "model_weights.js",
+        "model_weights.json",
+        "meet_simulator.html",
+        "assets/*",
+        "libs/hands.js",
+        "libs/camera_utils.js",
+        "libs/hands_solution_packed_assets_loader.js",
+        "libs/hands_solution_packed_assets.data",
+        "libs/hands_solution_simd_wasm_bin.js",
+        "libs/hands_solution_simd_wasm_bin.wasm",
+        "libs/hands_solution_wasm_bin.js",
+        "libs/hands_solution_wasm_bin.wasm",
+        "libs/hands.binarypb"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}

@@ -36,11 +36,12 @@ export default function App() {
       if (data.type === 'TTS') {
         const textToSpeak = data.text;
         const now = Date.now();
+        // Deduplicate: skip if same text spoken within last 2s
         if (textToSpeak === lastSpoken.text && now - lastSpoken.time < 2000) return;
-        const isSpeaking = await Speech.isSpeakingAsync();
-        if (isSpeaking) await Speech.stop();
         setLastSpoken({ text: textToSpeak, time: now });
-        Speech.speak(textToSpeak, { rate: 0.9, pitch: 1.0 });
+        // Stop immediately & speak — no async blocking
+        Speech.stop();
+        Speech.speak(textToSpeak, { rate: 1.0, pitch: 1.0 });
       }
       if (data.type === 'LOG') setLastLog(data.msg);
     } catch (e) {

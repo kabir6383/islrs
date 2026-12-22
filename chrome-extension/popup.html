@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ISLRS Client</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- SOS Screen Overlay (Flashes red when SOS is triggered) -->
+  <div id="sos-screen-overlay"></div>
+
+  <div class="popup-container">
+    <!-- Header (Always present) -->
+    <header class="header">
+      <div class="logo-wrap">
+        <span class="logo-dot"></span>
+        <h1 class="title">ISLRS</h1>
+      </div>
+      <div class="header-badges">
+        <span id="badge-connection" class="badge badge-offline">OFFLINE</span>
+      </div>
+    </header>
+
+    <!-- SECTION 1: AUTHENTICATION FLOW -->
+    <div id="auth-panel" class="panel active">
+      <div class="tabs">
+        <button id="tab-login" class="tab-btn active">Login</button>
+        <button id="tab-signup" class="tab-btn">Sign Up</button>
+      </div>
+
+      <div class="form-container">
+        <!-- Login Form -->
+        <form id="login-form" class="form active">
+          <p class="form-description">Sync your sign language translations and access your account.</p>
+          <div class="input-group">
+            <span class="material-icons input-icon">email</span>
+            <input type="email" id="login-email" placeholder="Email Address" required>
+          </div>
+          <div class="input-group">
+            <span class="material-icons input-icon">lock</span>
+            <input type="password" id="login-password" placeholder="Password" required>
+          </div>
+          <div id="login-error" class="error-msg"></div>
+          <button type="submit" class="btn btn-primary">Login to Account</button>
+        </form>
+
+        <!-- Signup Form -->
+        <form id="signup-form" class="form">
+          <p class="form-description">Create a free account to log translation history and sync across devices.</p>
+          <div class="input-group">
+            <span class="material-icons input-icon">person</span>
+            <input type="text" id="signup-username" placeholder="Username" required>
+          </div>
+          <div class="input-group">
+            <span class="material-icons input-icon">email</span>
+            <input type="email" id="signup-email" placeholder="Email Address" required>
+          </div>
+          <div class="input-group">
+            <span class="material-icons input-icon">lock</span>
+            <input type="password" id="signup-password" placeholder="Password" required>
+          </div>
+          <div id="signup-error" class="error-msg"></div>
+          <button type="submit" class="btn btn-primary">Create Account</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- SECTION 2: APPLICATION DASHBOARD -->
+    <div id="dashboard-panel" class="panel">
+      <!-- User profile header -->
+      <div class="user-profile">
+        <div class="user-info">
+          <span class="material-icons user-avatar">account_circle</span>
+          <div>
+            <span class="welcome-text">Logged in as</span>
+            <span id="user-display-name" class="username">Guest User</span>
+          </div>
+        </div>
+        <button id="btn-logout" class="icon-btn" title="Log Out">
+          <span class="material-icons">logout</span>
+        </button>
+      </div>
+
+      <!-- Live Controls -->
+      <div class="dashboard-controls">
+        <!-- SOS Button Card -->
+        <div class="control-card sos-card" id="sos-trigger-card">
+          <div class="sos-card-content">
+            <span class="material-icons sos-icon">notifications_active</span>
+            <div>
+              <h3>SOS Emergency Alert</h3>
+              <p>Rings alarm siren and flashes alert status</p>
+            </div>
+          </div>
+          <button id="btn-sos-toggle" class="sos-toggle">ALERT</button>
+        </div>
+
+        <!-- Extension Injection Card -->
+        <div class="control-card">
+          <div class="card-left">
+            <span class="material-icons control-icon">picture_in_picture_alt</span>
+            <div>
+              <h3>Meeting Overlay (PiP)</h3>
+              <p>Inject floating translator panel into Meet/Zoom/Teams</p>
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-meet-pip">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Real-Time Chat Log History -->
+      <div class="chat-log-section">
+        <div class="chat-log-header">
+          <h3>Conversation History Log</h3>
+          <button id="btn-clear-chat" class="clear-btn">Clear Local View</button>
+        </div>
+        
+        <div id="chat-messages-container" class="chat-messages-box">
+          <!-- Chat messages dynamically rendered here -->
+          <div class="chat-placeholder">
+            <span class="material-icons">chat_bubble_outline</span>
+            <p>No conversation logs synced yet.</p>
+          </div>
+        </div>
+
+        <!-- Custom chat input so users can append logs manually -->
+        <form id="chat-input-form" class="chat-input-row">
+          <input type="text" id="chat-input-text" placeholder="Type a message or sign keyword..." required>
+          <button type="submit" class="send-btn">
+            <span class="material-icons">send</span>
+          </button>
+        </form>
+      </div>
+
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span>ISLRS v1.0.0</span>
+      <span>•</span>
+      <span>ID: jiaadhpggiijifhdjapfpnoaoogdlnfg</span>
+    </footer>
+  </div>
+
+  <!-- SOS Alert Audio (uses local asset; Web Audio API fallback if missing) -->
+  <audio id="sos-audio-siren" loop></audio>
+
+  <script src="popup.js"></script>
+</body>
+</html>

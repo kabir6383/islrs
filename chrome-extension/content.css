@@ -1,0 +1,288 @@
+/* Reset namespace wrapper for SignBridge elements */
+.signbridge-pip-container {
+  position: fixed;
+  top: 80px;
+  right: 24px;
+  width: 320px;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  z-index: 100000; /* Ensure overlay is on top of Meet grids */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #f3f4f6;
+  overflow: hidden;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Header design matching the mockup */
+.signbridge-pip-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: rgba(15, 23, 42, 0.6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: move; /* Drag handle */
+  user-select: none;
+}
+
+.signbridge-pip-logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.signbridge-pip-logo-icon {
+  width: 14px;
+  height: 14px;
+  background: #38bdf8;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.signbridge-pip-logo-text {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.2px;
+}
+
+.signbridge-pip-badge-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.signbridge-pip-badge-live {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+  font-size: 8px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.signbridge-pip-badge-live-dot {
+  width: 4px;
+  height: 4px;
+  background: #ef4444;
+  border-radius: 50%;
+  display: inline-block;
+  animation: signbridge-pulse-live 1.2s infinite;
+}
+
+@keyframes signbridge-pulse-live {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.3); }
+}
+
+.signbridge-pip-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.signbridge-pip-ctrl-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease;
+}
+
+.signbridge-pip-ctrl-btn:hover {
+  color: #fff;
+}
+
+/* Body / Viewer area */
+.signbridge-pip-body {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  background: #000;
+}
+
+/* Media rendering (videos/images for voice -> sign) */
+.signbridge-pip-media-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.signbridge-pip-media-el {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+.signbridge-pip-media-el.active {
+  display: block;
+}
+
+.signbridge-pip-avatar-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(14, 165, 233, 0.2);
+  border: 1px solid rgba(14, 165, 233, 0.4);
+  color: #38bdf8;
+  font-size: 8px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+  z-index: 10;
+}
+
+.signbridge-pip-synthesizer-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #34d399;
+  font-size: 8px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Subtitle and Caption Overlays inside Body */
+.signbridge-pip-captions-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px 14px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.5) 70%, transparent 100%);
+  font-size: 13px;
+  line-height: 1.4;
+  color: #e5e7eb;
+  z-index: 10;
+  max-height: 80px;
+  overflow-y: auto;
+}
+
+/* Sign to Voice: Video stream + Canvas overlay */
+.signbridge-pip-camera-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  display: none;
+}
+
+.signbridge-pip-camera-container.active {
+  display: block;
+}
+
+.signbridge-pip-video-stream {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); /* mirror camera */
+}
+
+.signbridge-pip-canvas-landmarks {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(-1); /* mirror matching camera */
+  pointer-events: none;
+  z-index: 5;
+}
+
+.signbridge-pip-status-banner {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.7);
+  z-index: 10;
+  font-family: monospace;
+}
+
+/* Footer & Mode selector controls */
+.signbridge-pip-footer {
+  padding: 10px 14px;
+  background: rgba(15, 23, 42, 0.8);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.signbridge-pip-toggle-group {
+  display: flex;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 3px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.signbridge-pip-toggle-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+  border-radius: 18px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: center;
+}
+
+.signbridge-pip-toggle-btn:hover {
+  color: #fff;
+}
+
+/* Selected state for Voice -> Sign (Blue style) */
+.signbridge-pip-toggle-btn.mode-v2s.active {
+  background: #0ea5e9;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(14, 165, 233, 0.4);
+}
+
+/* Selected state for Sign -> Voice (Green style) */
+.signbridge-pip-toggle-btn.mode-s2v.active {
+  background: #10b981;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.4);
+}
+
+/* Minimized PIP State */
+.signbridge-pip-container.minimized .signbridge-pip-body,
+.signbridge-pip-container.minimized .signbridge-pip-footer {
+  display: none !important;
+}
+
+.signbridge-pip-container.minimized {
+  width: 180px;
+  border-radius: 8px;
+}

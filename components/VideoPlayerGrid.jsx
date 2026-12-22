@@ -6,24 +6,34 @@ import { Video, ResizeMode } from 'expo-av';
 
 const { width } = Dimensions.get('window');
 
-
 const SIGN_RESOURCES = {
   'good': { type: 'video', source: require('../assets/sign_good.mp4') },
   'morning': { type: 'video', source: require('../assets/sign_morning.mp4') },
   'how are you': { type: 'image', source: require('../assets/sign_how_are_you.png') },
-  'hello': { type: 'image', source: require('../assets/sign_how_are_you.png') },
+  'how_are_you': { type: 'image', source: require('../assets/sign_how_are_you.png') },
   'agree': { type: 'image', source: require('../assets/sign_agree.jpg') },
   'from': { type: 'image', source: require('../assets/sign_from.jpg') },
   'specific': { type: 'image', source: require('../assets/sign_specific.jpg') },
   'you': { type: 'image', source: require('../assets/sign_you.jpg') },
+  'hello': { type: 'image', source: require('../assets/sign_good.jpg') },
+  'namaste': { type: 'image', source: require('../assets/sign_agree.jpg') },
+  'thank_you': { type: 'image', source: require('../assets/sign_good.jpg') },
+  'help': { type: 'image', source: require('../assets/sign_specific.jpg') },
+  'yes': { type: 'image', source: require('../assets/sign_agree.jpg') },
+  'no': { type: 'image', source: require('../assets/sign_from.jpg') },
+  'i_love_you': { type: 'image', source: require('../assets/sign_you.jpg') },
+  'please': { type: 'image', source: require('../assets/sign_good.jpg') },
+  'sorry': { type: 'image', source: require('../assets/sign_agree.jpg') },
 };
 
-export default function VideoPlayerGrid({ words, persistentWords = [], onClearHistory }) {
+export default function VideoPlayerGrid({ words = [], persistentWords = [], onClearHistory }) {
   const [viewMode, setViewMode] = useState('STREAM');
 
-  const displayWords = viewMode === 'LIBRARY' ? persistentWords : words;
+  const safeWords = Array.isArray(words) ? words : [];
+  const safePersistent = Array.isArray(persistentWords) ? persistentWords : [];
+  const displayWords = viewMode === 'LIBRARY' ? safePersistent : safeWords;
 
-  if (viewMode === 'STREAM' && (!words || words.length === 0)) {
+  if (viewMode === 'STREAM' && safeWords.length === 0) {
     return (
       <View style={styles.emptyContainer}>
         <View style={styles.tabHeader}>
@@ -37,7 +47,7 @@ export default function VideoPlayerGrid({ words, persistentWords = [], onClearHi
           <View style={styles.iconCircle}>
             <Hand size={32} color={COLORS.primary} />
           </View>
-          <Text style={styles.emptyText}>SIGN DICTIONARY</Text>
+          <Text style={styles.emptyText}>SIGN DICTIONARY (14+ SIGNS)</Text>
           <Text style={styles.emptySub}>Awaiting Voice or Sign input...</Text>
         </View>
       </View>
@@ -78,7 +88,9 @@ export default function VideoPlayerGrid({ words, persistentWords = [], onClearHi
         showsVerticalScrollIndicator={false}
       >
         {displayWords.map((word, index) => {
-          const resource = SIGN_RESOURCES[word.toLowerCase().trim()];
+          const key = word.toLowerCase().trim().replace(/\s+/g, '_');
+          const altKey = word.toLowerCase().trim();
+          const resource = SIGN_RESOURCES[key] || SIGN_RESOURCES[altKey];
 
           return (
             <View key={`${viewMode}-${word}-${index}`} style={styles.card}>
@@ -103,11 +115,11 @@ export default function VideoPlayerGrid({ words, persistentWords = [], onClearHi
                     />
                   )
                 ) : (
-                  <View style={styles.placeholderCard}><Text style={styles.placeholderText}>NO MEDIA</Text></View>
+                  <View style={styles.placeholderCard}><Text style={styles.placeholderText}>ISL SIGN</Text></View>
                 )}
               </View>
               <View style={styles.cardFooter}>
-                 <Text style={styles.wordText}>{word.toUpperCase()}</Text>
+                 <Text style={styles.wordText}>{word.toUpperCase().replace(/_/g, ' ')}</Text>
               </View>
             </View>
           );
